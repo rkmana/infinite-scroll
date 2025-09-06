@@ -4,7 +4,7 @@ A web application that implements infinite scrolling to dynamically load content
 
 ## Live Demo
 
-Check out the live application here: [Infinite Scroll App](https://rahulkumarmanna.github.io/infinite-scroll/)
+Check out the live application here: [Infinite Scroll App](https://rkmana.github.io/infinite-scroll/)
 
 ## Features
 
@@ -25,4 +25,4 @@ To run this project locally:
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/rahulkumarmanna/infinite-scroll.git
+   git clone https://github.com/rkmana/infinite-scroll.git
