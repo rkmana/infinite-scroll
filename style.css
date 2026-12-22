@@ -1,57 +1,20 @@
-@import url("https://fonts.googleapis.com/css?family=Bebas+Neue&display=swap");
-
-html {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Bebas Neue, sans-serif;
-  background: whitesmoke;
-}
-
-h1 {
-  text-align: center;
-  margin-top: 25px;
-  margin-bottom: 15px;
-  font-size: 40px;
-  letter-spacing: 5px;
-}
-
-/* Loader */
-.loader {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  background: rgba(255, 255, 255, 0.8);
-}
-
-.loader img {
-  position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-}
-
-/* Image Container */
-.image-container {
-  margin: 10px 30%;
-}
-
-.image-container img {
-  width: 100%;
-  margin-top: 5px;
-}
-
-/* Media Query: Large Smartphone Vertical */
-@media screen and (max-width: 600px) {
-  h1 {
-    font-size: 20px;
-  }
-
-  .image-container {
-    margin: 10px;
-  }
-}
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 1560px; padding: 0 clamp(18px,5vw,80px); color: #242722; background: #f8f6f0; font: 1rem system-ui,sans-serif; }
+header { display: flex; align-items: center; gap: .65rem; padding: 1.25rem 0; border-bottom: 1px solid #c4c6bb; font-weight: 700; }
+.mark, h1 em { color: #a13f23; }
+.mark { font-size: 1.6rem; }
+.credit { margin-left: auto; font-size: .8rem; font-weight: 500; }
+h1 { margin: clamp(2rem,6vw,6rem) 0 1.5rem; font: normal clamp(3rem,9vw,8.5rem)/1 Georgia,serif; letter-spacing: -.065em; }
+.rule, figcaption { display: flex; justify-content: space-between; gap: 1rem; align-items: baseline; }
+.rule { border-top: 2px solid; padding: .9rem 0 1.5rem; text-transform: uppercase; font: .74rem monospace; letter-spacing: .08em; }
+#gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: 2rem 1.25rem; }
+figure { margin: 0; }
+a { display: block; color: inherit; text-decoration: none; }
+.frame { display: grid; place-items: center; overflow: hidden; background: #e4e3d9; aspect-ratio: 4/3; }
+img { width: 100%; height: 100%; object-fit: cover; }
+figcaption { padding: .65rem 0; border-bottom: 1px solid #c4c6bb; font: 1.25rem Georgia,serif; }
+small { color: #705c51; font: .72rem monospace; }
+a:hover figcaption { color: #a13f23; }
+:focus-visible { outline: 3px solid #a13f23; outline-offset: 4px; }
+footer { text-align: center; padding: 2rem 0 4rem; }
+button { padding: .75rem 1.5rem; border: 0; border-radius: 2rem; background: #283c32; color: white; font: inherit; cursor: pointer; }
