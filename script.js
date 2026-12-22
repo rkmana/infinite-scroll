@@ -1,77 +1,74 @@
-const imageContainer = document.getElementById('image-container');
-const loader = document.getElementById('loader');
+const gallery = document.querySelector('#gallery');
+const more = document.querySelector('#more');
+const statusLine = document.querySelector('#status');
+const count = document.querySelector('#count');
+const seen = new Set();
+let page = 1;
+let loading = false;
+let ended = false;
+let observer;
 
-let ready = false;
-let imagesLoaded = 0;
-let totalImages = 0;
-let photosArray = [];
-
-// Unsplash API
-const count = 30;
-const apiKey = 'jFgS8tteGD425f4oZfygQVaVnD6gt6GucN2yyz3xFek';
-const apiUrl = `https://api.unsplash.com/photos/random?client_id=${apiKey}&count=${count}`;
-
-// Check if all images were loaded
-function imageLoaded() {
-  imagesLoaded++;
-  if (imagesLoaded === totalImages) {
-    ready = true;
-    loader.hidden = true;
-  }
+function photoCard(photo, position) {
+  const figure = document.createElement('figure');
+  const link = document.createElement('a');
+  link.href = photo.url;
+  const frame = document.createElement('div');
+  frame.className = 'frame';
+  const img = document.createElement('img');
+  img.alt = '';
+  img.loading = position <= 3 ? 'eager' : 'lazy';
+  img.decoding = 'async';
+  img.onerror = () => frame.replaceChildren('Preview unavailable');
+  img.src = 'https://picsum.photos/id/' + encodeURIComponent(photo.id) + '/800/600';
+  frame.append(img);
+  const caption = document.createElement('figcaption');
+  const number = document.createElement('small');
+  number.textContent = 'No. ' + String(position).padStart(3, '0');
+  caption.append(photo.author, number);
+  link.append(frame, caption);
+  figure.append(link);
+  return figure;
 }
 
-// Helper Function to Set Attributes on DOM Elements
-function setAttributes(element, attributes) {
-  for (const key in attributes) {
-    element.setAttribute(key, attributes[key]);
-  }
-}
-
-// Create Elements For Links & Photos, Add to DOM
-function displayPhotos() {
-  imagesLoaded = 0;
-  totalImages = photosArray.length;
-  // Run function for each object in photosArray
-  photosArray.forEach((photo) => {
-    // Create <a> to link to full photo
-    const item = document.createElement('a');
-    setAttributes(item, {
-      href: photo.links.html,
-      target: '_blank',
-    });
-    // Create <img> for photo
-    const img = document.createElement('img');
-    setAttributes(img, {
-      src: photo.urls.regular,
-      alt: photo.alt_description,
-      title: photo.alt_description,
-    });
-    // Event Listener, check when each is finished loading
-    img.addEventListener('load', imageLoaded);
-    // Put <img> inside <a>, then put both inside imageContainer Element
-    item.appendChild(img);
-    imageContainer.appendChild(item);
-  });
-}
-
-// Get photos from Unsplash API
-async function getPhotos() {
+async function loadPage() {
+  if (loading || ended) return;
+  loading = true;
+  observer?.unobserve(more);
+  more.disabled = true;
+  statusLine.textContent = 'Loading photographs…';
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
   try {
-    const response = await fetch(apiUrl);
-    photosArray = await response.json();
-    displayPhotos();
-  } catch (error) {
-    // Catch Error Here
+    const response = await fetch('https://picsum.photos/v2/list?page=' + page + '&limit=12', { signal: controller.signal });
+    if (!response.ok) throw new Error('Request failed');
+    const photos = await response.json();
+    if (!Array.isArray(photos)) throw new Error('Invalid collection');
+    for (const photo of photos) {
+      if (seen.has(photo.id) || !photo.id || !/^https:\/\//.test(photo.url)) continue;
+      gallery.append(photoCard(photo, seen.size + 1));
+      seen.add(photo.id);
+    }
+    page++;
+    count.textContent = seen.size + ' photographs';
+    ended = photos.length < 12;
+    more.hidden = ended;
+    more.textContent = 'Load more';
+    statusLine.textContent = ended ? 'End of the collection.' : '';
+    if (!ended) observer?.observe(more);
+  } catch {
+    statusLine.textContent = 'The photographs could not be loaded.';
+    more.textContent = 'Try again';
+  } finally {
+    clearTimeout(timer);
+    loading = false;
+    more.disabled = false;
   }
 }
 
-// Check to see if scrolling near bottom of page, Load More Photos
-window.addEventListener('scroll', () => {
-  if (window.innerHeight + window.scrollY >= document.body.offsetHeight - 1000 && ready) {
-    ready = false;
-    getPhotos();
-  }
-});
-
-// On Load
-getPhotos();
+more.addEventListener('click', loadPage);
+if ('IntersectionObserver' in window) {
+  observer = new IntersectionObserver(entries => {
+    if (entries.some(entry => entry.isIntersecting)) loadPage();
+  }, { rootMargin: '300px' });
+}
+loadPage();
