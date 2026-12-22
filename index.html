@@ -1,22 +1,20 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Infinite Scroll</title>
-    <link rel="icon" type="image/png" href="favicon.png">
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Still Atlas · Photography archive</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="script.js"></script>
 </head>
 <body>
-    <!-- Title -->
-    <h1>Unsplash API - Infinite Scroll</h1>
-    <!-- Loader -->
-    <div class="loader" id="loader">
-        <img src="loader.svg" alt="Loading">
-    </div>
-    <!-- Image Container -->
-    <div class="image-container" id="image-container"></div>
-    <!-- Script -->
-    <script src="script.js"></script>
+  <header><span class="mark" aria-hidden="true">◉</span> Still Atlas <span class="credit">Photography archive</span></header>
+  <main>
+    <h1>The photo <em>index.</em></h1>
+    <div class="rule"><span>Open collection</span><span id="count">0 photographs</span></div>
+    <section id="gallery" aria-label="Photographs"></section>
+    <footer><p role="status" id="status"></p><button id="more" type="button">Load more</button></footer>
+    <noscript>Enable JavaScript to browse the photo collection.</noscript>
+  </main>
 </body>
 </html>
